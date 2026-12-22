@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-obsidian-night: #0f0b1a;
+  --color-velvet-indigo: #171226;
+  --color-velvet-raised: #201933;
+  --color-pearl-text: #f4f0fa;
+  --color-lilac-muted: #b9a8d3;
+  --color-borahae: #9d72ff;
+  --color-borahae-deep: #6b46c1;
+  --color-champagne: #e5c27b;
+  --color-parchment: #faf8fd;
+  --color-ink-violet: #1d162e;
+  --color-ink-muted: #5a4e73;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian-night);
+    color: var(--color-pearl-text);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #e5c27b;
+    outline-offset: 3px;
+  }
+}
+
+.ticket-perspective {
+  perspective: 1400px;
+}
+
+.ticket-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ticket-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.ticket-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.ticket-back {
+  transform: rotateY(180deg);
+}
+
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(107, 70, 193, 0.03) 1px, transparent 0),
+    linear-gradient(180deg, #fcfbff 0%, #f5f1fa 100%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.drop-cap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  font-weight: 500;
+  line-height: 0.78;
+  float: left;
+  padding-right: 0.65rem;
+  padding-top: 0.3rem;
+  color: #5b3aa6;
+}
+
+@keyframes gentle-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticket-inner {
+    transition: none;
+  }
+  .animate-gentle-drift {
+    animation: none;
+  }
+}
